@@ -1,0 +1,19 @@
+{
+  "name": "dsh-remote",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "workspaces": ["apps/bridge", "apps/relay"],
+  "scripts": {
+    "bridge": "npm --workspace apps/bridge start",
+    "bridge:pack:lan": "node scripts/pack-lan-bridge.mjs",
+    "relay": "npm --workspace apps/relay start",
+    "check": "node scripts/check-syntax.mjs",
+    "test": "node --test test/*.test.mjs",
+    "verify": "npm run check && npm test",
+    "distribution:configure": "node scripts/configure-distribution.mjs",
+    "pairing": "node scripts/create-pairing.mjs",
+    "deploy:check": "node deploy/preflight.mjs deploy/.env"
+  },
+  "engines": { "node": ">=22.19" }
+}

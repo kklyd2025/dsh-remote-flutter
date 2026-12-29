@@ -1,0 +1,23 @@
+services:
+  relay:
+    build: ./apps/relay
+    restart: unless-stopped
+    ports: ["8787:8787"]
+    environment:
+      PORT: 8787
+      RELAY_ADMIN_TOKEN: ${RELAY_ADMIN_TOKEN:?set RELAY_ADMIN_TOKEN}
+      # 留空时启用每台 Bridge 的自动注册凭据，不向普通用户分发共享密钥。
+      RELAY_BRIDGE_TOKEN: ${RELAY_BRIDGE_TOKEN:-}
+      RELAY_STATE_KEY: ${RELAY_STATE_KEY:?set RELAY_STATE_KEY}
+      PAIRING_TTL_MS: 300000
+      SESSION_TTL_MS: 2592000000
+      RELAY_STATE_FILE: /app/data/relay-state.json
+      RELAY_ALLOW_BRIDGE_ENROLLMENT: "1"
+      RELAY_MAX_ENROLLED_BRIDGES: ${RELAY_MAX_ENROLLED_BRIDGES:-10000}
+      RELAY_MAX_SESSIONS: ${RELAY_MAX_SESSIONS:-100000}
+      RELAY_MAX_SESSIONS_PER_DEVICE: ${RELAY_MAX_SESSIONS_PER_DEVICE:-100}
+    volumes:
+      - relay-state:/app/data
+
+volumes:
+  relay-state:

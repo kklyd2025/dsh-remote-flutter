@@ -1,0 +1,86 @@
+services:
+  relay:
+    build: ../apps/relay
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    expose:
+      - "8787"
+    environment:
+      PORT: 8787
+      RELAY_HOST: 0.0.0.0
+      RELAY_ADMIN_TOKEN: ${RELAY_ADMIN_TOKEN:?required}
+      RELAY_STATE_KEY: ${RELAY_STATE_KEY:?required}
+      # 默认只允许自动注册签发的设备独立凭据；仅旧版/自托管兼容时设置共享 token。
+      RELAY_BRIDGE_TOKEN: ${RELAY_BRIDGE_TOKEN:-}
+      RELAY_STATE_FILE: /app/data/relay-state.json
+      RELAY_REQUIRE_SECURE_CONFIG: "1"
+      RELAY_TRUST_PROXY: "1"
+      RELAY_RATE_LIMIT: ${RELAY_RATE_LIMIT:-60}
+      RELAY_MAX_CONNECTIONS_PER_IP: ${RELAY_MAX_CONNECTIONS_PER_IP:-20}
+      RELAY_ALLOW_BRIDGE_ENROLLMENT: ${RELAY_ALLOW_BRIDGE_ENROLLMENT:-1}
+      RELAY_MAX_ENROLLED_BRIDGES: ${RELAY_MAX_ENROLLED_BRIDGES:-10000}
+      RELAY_MAX_SESSIONS: ${RELAY_MAX_SESSIONS:-100000}
+      RELAY_MAX_SESSIONS_PER_DEVICE: ${RELAY_MAX_SESSIONS_PER_DEVICE:-100}
+      RELAY_ENROLLMENT_RATE_LIMIT: ${RELAY_ENROLLMENT_RATE_LIMIT:-20}
+      RELAY_ENROLLMENT_RATE_WINDOW_MS: ${RELAY_ENROLLMENT_RATE_WINDOW_MS:-60000}
+      RELAY_PAIRING_RATE_LIMIT: ${RELAY_PAIRING_RATE_LIMIT:-30}
+      RELAY_PAIRING_RATE_WINDOW_MS: ${RELAY_PAIRING_RATE_WINDOW_MS:-60000}
+      SESSION_TTL_MS: ${SESSION_TTL_MS:-2592000000}
+      FCM_PROJECT_ID: ${FCM_PROJECT_ID:-}
+      FCM_SERVICE_ACCOUNT_FILE: ${FCM_SERVICE_ACCOUNT_FILE:-}
+      APNS_KEY_FILE: ${APNS_KEY_FILE:-}
+      APNS_KEY_ID: ${APNS_KEY_ID:-}
+      APNS_TEAM_ID: ${APNS_TEAM_ID:-}
+      APNS_TOPIC: ${APNS_TOPIC:-}
+      APNS_SANDBOX: ${APNS_SANDBOX:-0}
+    volumes:
+      - relay-state:/app/data
+      # 把 FCM/APNs 私钥放在宿主机 deploy/secrets/；目录内容已被 git 忽略。
+      - ./secrets:/run/secrets:ro
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8787/ready"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      relay:
+        condition: service_healthy
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      RELAY_DOMAIN: ${RELAY_DOMAIN:?required}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+volumes:
+  relay-state:
+  caddy-data:
+  caddy-config:

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH 远程连接",
+    "description": "连接手机与本机 DSH，支持远程会话、审批、文件和 Git 操作。"
+  }
+}

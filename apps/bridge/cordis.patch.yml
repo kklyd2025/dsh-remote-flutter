@@ -1,0 +1,5 @@
+# 同一局域网可直接扫码，跨网络可另行配置中继。
+# 设备 ID 首次运行自动生成并持久化。
+- insert:
+    - id: dsh-remote-bridge
+      name: '@dsh-remote/bridge'

@@ -1,0 +1,71 @@
+{
+  "name": "@dsh-remote/bridge",
+  "private": false,
+  "version": "0.3.19",
+  "description": "Connect a phone to this DSH for remote sessions, approvals, files, and Git.",
+  "icon": "icon.svg",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./src/host-plugin.mjs",
+  "exports": {
+    ".": "./src/host-plugin.mjs",
+    "./client": "./client.js",
+    "./host": "./src/host.mjs",
+    "./e2ee": "./src/e2ee.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "client.js",
+    "src",
+    "distribution.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "package.json"
+  ],
+  "scripts": {
+    "start": "node src/index.mjs",
+    "pack:check": "npm --cache ../../.npm-cache pack --dry-run"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.0",
+    "js-yaml": "^4.3.3",
+    "node-forge": "1.5.0",
+    "qrcode-terminal": "^0.12.0",
+    "ws": "^8.18.3"
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.1-rc.2 <0.3.0 || >=0.3.0-rc.5 <0.3.0 || >=0.4.0-rc.1 <0.4.1"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "remote",
+    "mobile",
+    "relay",
+    "acp"
+  ],
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  }
+}

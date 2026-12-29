@@ -1,0 +1,43 @@
+name: dsh_remote
+description: Cross-platform remote client for DeepSeek Harness.
+publish_to: none
+version: 0.2.43+45
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  record: ^6.1.2
+  material_ui: ^1.1.0
+  flutter_markdown: ^0.7.7+1
+  markdown: ^7.3.1
+  archive: ^3.6.1
+  xml: ^7.0.1
+  path: ^1.9.1
+  file_picker: ^13.3.3
+  image_picker: ^1.2.4
+  cross_file: ^0.3.5+5
+  share_plus: ^13.3.1
+  flutter_secure_storage: ^11.2.0
+  http: ^1.5.0
+  crypto: ^3.0.8
+  uuid: ^4.5.1
+  web_socket_channel: ^3.0.3
+  local_auth: ^3.0.2
+  mobile_scanner: ^7.5.0
+  firebase_core: ^4.2.0
+  firebase_messaging: ^16.0.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/brand.png
+    - assets/privacy.md
+    - assets/terms.md
