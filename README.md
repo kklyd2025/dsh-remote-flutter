@@ -8,6 +8,8 @@ DSH Remote 是我为 DeepSeek Harness（DSH）做的个人项目。电脑端插�
 
 支持 Android 和 iOS。同一局域网可以直接扫码，跨网络需要自建中继。项目不提供公共中继或大模型服务，与 DeepSeek 官方无隶属关系。
 
+[下载电脑端插件 0.3.20](https://github.com/kklyd2025/dsh-remote-flutter/releases/tag/bridge-v0.3.20) · [Android 0.2.42 测试包和旧版插件](https://github.com/kklyd2025/dsh-remote-flutter/releases/tag/v0.2.42-android)
+
 <p>
   <img src="docs/screens/06-workspaces.png" width="23%" alt="按工作区找会话">
   <img src="docs/screens/11-review.png" width="23%" alt="审阅每行差异">
@@ -38,7 +40,7 @@ npm ci
 npm run bridge:pack:lan
 ```
 
-1. 在 DSH 的「插件 → 添加插件」中粘贴生成的 `dist/dsh-remote-bridge-0.3.19.tgz` 的完整路径，安装并启用「DSH 远程连接」。
+1. 在 DSH 的「插件 → 添加插件」中粘贴生成的 `dist/dsh-remote-bridge-0.3.20.tgz` 的完整路径，安装并启用「DSH 远程连接」。
 2. 打开插件的「连接手机」，选择「局域网直连」。也可以用电脑浏览器访问 [本机配对页](http://127.0.0.1:49731/)。
 3. 手机和电脑连到同一私有 IPv4 子网，打开 DSH Remote 扫码。电脑可以用网线。若有多个网卡，选择手机可达的地址。
 4. 在手机上核对电脑名，打开工作区。建议先用测试项目确认文件访问和审批行为。
@@ -61,6 +63,6 @@ npm run bridge:pack:lan
 
 ## 源码说明
 
-当前移动端版本为 `0.2.43+45`，Bridge 为 `0.3.19`。仓库提供源码和配置模板，未包含签名安装包、个人配置或预设中继。请使用自己的证书与密钥。应用内协议和隐私说明为测试版本，正式分发前需按实际运营情况核对。
+当前移动端版本为 `0.2.43+45`，Bridge 为 `0.3.20`。Releases 提供电脑端插件和使用测试证书签名的 Android 测试包。iOS 需自行签名。源码不包含个人配置或预设中继。应用内协议和隐私说明为测试版本，正式分发前需按实际运营情况核对。
 
 本项目公开源码供查阅，暂未授予开源许可。第三方依赖各自遵循其原有许可。

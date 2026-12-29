@@ -28,6 +28,15 @@ test("Bridge 包清单可作为公开 DSH 插件安装", async () => {
   }
 });
 
+test("Bridge 使用手机端鲸鱼图标，只给桌面图标加圆角", async () => {
+  const icon = resolve(root, manifest.icon);
+  assert.equal(icon, resolve(root, manifest.exports["./icon"]));
+  assert.ok(manifest.files.includes(manifest.icon));
+  const mobile = await readFile(resolve(root, "../mobile/assets/brand.svg"), "utf8");
+  const desktop = await readFile(icon, "utf8");
+  assert.equal(desktop.replace(' rx="86"', "").replaceAll("\r\n", "\n"), mobile.replaceAll("\r\n", "\n"));
+});
+
 test("Bridge 插件列表元数据提供 DSH 支持的中英日本地化", async () => {
   const expected = {
     zh: "DSH 远程连接",
