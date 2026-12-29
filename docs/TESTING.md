@@ -34,3 +34,9 @@ flutter test
 2. 触发一项需要人工确认的无害操作，分别验证拒绝和允许一次后的实际行为。
 3. 如果配置了自建中继，单独扫描中继码，切换到移动数据并重新打开会话。检查断网提示、重连和历史消息加载。
 4. 完成验证后移除测试配对。对外分享时不要附带配对码、设备标识或真实会话。
+
+## 开发辅助工具
+
+- 在 `apps/mobile` 执行 `flutter run -t test_driver/questions_qa.dart` 可以单独预览模拟的单选、多选、补充提问和审批卡片。
+- [CI 模板](dsh-remote-mobile.yml.example)保留了 Node、Android 和 iOS 的构建步骤。模板默认不执行。启用前请核对工具链、构建产物的可见性及运行费用。
+- 在独立 Git 仓库中运行 `scripts/export-ios-source.ps1`，可从当前提交导出移动端源码和 iOS 构建脚本。未提交的修改不会被打包。
